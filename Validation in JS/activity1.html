@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+
+font-family: Arial, sans-serif;
+
+background: aliceblue;
+
+text-align: center;
+
+padding: 30px;
+
+}
+
+h1 {
+
+color: navy;
+
+}
+ input {
+
+padding: 8px;
+
+margin: 5px;
+
+border: 2px solid navy;
+
+border-radius: 6px;
+
+width: 220px;
+
+}
+
+button {
+
+background: navy;
+
+color: white;
+
+padding: 10px 25px;
+
+border: none;
+
+border-radius: 20px;
+
+cursor: pointer;
+
+}
+
+#timer {
+
+color: grey;
+
+}
+        </style>
+    </head>
+    <body>
+        <h1>Lucky Draw</h1>
+        <p>Enter your name and guess a number to win!</p>
+        <input type="text" id="name" placeholder="Your Name" required><br>
+        <p id="msg-name"></p>
+        <input type="number" id="guess" placeholder="Your Guess" required><br>
+        <p id="msg-guess"></p>
+        <button onclick="checkForm()">Try My Luck!</button>
+        <p id="result"></p>
+        <p id="timer"></p>
+
+        <script>
+            var seconds = 0;
+            setInterval(function() {
+                seconds++;
+                document.getElementById("timer").innerHTML = "Time elapsed: " + seconds + " seconds";
+            }, 1000);
+
+            function checkForm() {
+                var name = document.getElementById("name").value;
+                var guess = document.getElementById("guess").value;
+                var ok=true;
+                
+                if (name === "") {
+                    document.getElementById("msg-name").innerHTML = "Please enter your name.";
+                    document.getElementById("msg-name").style.color = "red";
+                    var ok=false;
+                    
+                } else {
+                    document.getElementById("msg-name").innerHTML = "Great Name!";
+                    document.getElementById("msg-name").style.color = "green";
+                }
+                if( guess === "") {
+                    document.getElementById("msg-guess").innerHTML = "Please enter your guess.";
+                    document.getElementById("msg-guess").style.color = "red";
+                    var ok=false;
+                } else if (guess < 1 || guess > 10) {
+                    document.getElementById("msg-guess").innerHTML = "Please enter a number between 1 and 10.";
+                    document.getElementById("msg-guess").style.color = "red";
+                    var ok=false;
+                } else {
+                    document.getElementById("msg-guess").innerHTML = "Great Guess!";
+                    document.getElementById("msg-guess").style.color = "green";
+                }
+                if(ok == true){
+                    var lucky = Math.floor(Math.random() * 10) + 1;
+                    if (guess == lucky) {
+                        document.getElementById("result").innerHTML = "Congratulations " + name + "! You guessed the lucky number " + lucky + "!";
+                        document.getElementById("result").style.color = "green";
+                    } else {
+                        document.getElementById("result").innerHTML = "Sorry " + name + ", the lucky number was " + lucky + ". Better luck next time!";
+                        document.getElementById("result").style.color = "red";
+                }
+            }
+            }
+        </script>
+    </body>
+</html>
